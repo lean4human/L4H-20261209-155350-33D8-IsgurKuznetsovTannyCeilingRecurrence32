@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q\\ge 2$ be an integer and set $C(n)=\\lceil n/q\\rceil$ for every integer $n$.",
+      "id": "denominator-and-ceiling",
+      "lean_fragment": "def IsgurKuznetsovTanny.ceilDiv (q : ℕ) (x : ℤ) : ℤ :=\n  (x + (q : ℤ) - 1) / (q : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_i$ be integers for $1\\le i\\le q$",
+      "id": "integer-shifts",
+      "lean_fragment": "∀ (s : Fin q → ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a_{ij}$ be positive integers for $1\\le i\\le q$ and $1\\le j\\le q-1$.",
+      "id": "positive-lags",
+      "lean_fragment": "a : Fin q → Fin (q - 1) → ℤ),\n      (∀ i j, 0 < a i j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $C$ formally satisfies (1.1) with $k=q$, $p_i=q-1$ for each $i$, and $\\nu=0$.",
+      "id": "homogeneous-shape",
+      "lean_fragment": "          ∑ i : Fin q, IsgurKuznetsovTanny.ceilDiv q\n            (n - s i - ∑ j : Fin (q - 1), IsgurKuznetsovTanny.ceilDiv q (n - a i j))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus for every positive integer $n$, substitution gives the equality\n\n$$C(n)=\\sum_{i=1}^{q} C\\!\\left(n-s_i-\\sum_{j=1}^{q-1} C(n-a_{ij})\\right).$$",
+      "id": "formal-identity",
+      "lean_fragment": "      (∀ n : ℤ, 1 ≤ n →\n        IsgurKuznetsovTanny.ceilDiv q n =\n          ∑ i : Fin q, IsgurKuznetsovTanny.ceilDiv q\n            (n - s i - ∑ j : Fin (q - 1), IsgurKuznetsovTanny.ceilDiv q (n - a i j))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q\\nmid a_{ij}$ for all $1\\le i\\le q$ and $1\\le j\\le q-1$",
+      "id": "nondivisibility",
+      "lean_fragment": "(∀ i j, ¬ (q : ℤ) ∣ a i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q\\sum_{i=1}^{q}s_i=\\sum_{i=1}^{q}\\sum_{j=1}^{q-1}a_{ij}$",
+      "id": "shift-balance",
+      "lean_fragment": "(q : ℤ) * (∑ i : Fin q, s i) = ∑ i : Fin q, ∑ j : Fin (q - 1), a i j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ddf10585e578231bfba6491b26f222f80ad1ef28",
+  "reading": {
+    "en": {
+      "contribution": "The formalization gives the exact finite index ranges and states both necessary conditions for arbitrary shifts and positive lags under the chosen recurrence.",
+      "credit": "Abraham Isgur, Vitaly Kuznetsov and Stephen M. Tanny proposed the conjecture in 2012. TrureTuring supplied the cited fixed Lean theorem.",
+      "motivation": "After giving a family of ceiling solutions in Theorem 3.1, the paper asks which arithmetic conditions every recurrence of this shape must satisfy.",
+      "statement": "Prove that $q\\nmid a_{ij}$ for all $1\\le i\\le q$ and $1\\le j\\le q-1$, and that $q\\sum_{i=1}^{q}s_i=\\sum_{i=1}^{q}\\sum_{j=1}^{q-1}a_{ij}$.",
+      "title": "Isgur–Kuznetsov–Tanny Conjecture 3.2 on nested ceiling recursions"
+    },
+    "zh": {
+      "contribution": "形式化对任意整数移位和正整数滞后量化，明确正整数输入处的代入等式，并同时提出逐项不整除和移位总和等式。",
+      "credit": "原猜想由 Abraham Isgur、Vitaly Kuznetsov 和 Stephen M. Tanny 于 2012 年提出。所引固定 Lean 声明归于 TrureTuring。",
+      "motivation": "定理 3.1 构造了一族具有天花板函数解的递推。猜想 3.2 追问同样形状的任意递推必须满足哪些算术约束。",
+      "statement": "证明对所有 $1\\le i\\le q$ 和 $1\\le j\\le q-1$ 都有 $q\\nmid a_{ij}$，并且 $q\\sum_{i=1}^{q}s_i=\\sum_{i=1}^{q}\\sum_{j=1}^{q-1}a_{ij}$。",
+      "title": "Isgur–Kuznetsov–Tanny 猜想 3.2（嵌套递推的天花板函数解）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155350-33D8-IsgurKuznetsovTannyCeilingRecurrence32",
+  "review_scope": {
+    "boundary_cases": "The case q = 2 has two branches with one lag each. The hypothesis includes input one and the ceiling handles zero or negative arguments.",
+    "correspondence": {
+      "conclusion": "Every lag is indivisible by q and q times the shift sum equals the double lag sum.",
+      "correspondence": "The source sums reindex to Fin q and Fin (q − 1). The integer division formula and the nested identity preserve the source substitution.",
+      "definitions": "Equation (1.1) on page 1 and formal satisfaction on page 2 determine the nested substitution of the integer ceiling.",
+      "hypotheses": "Take every integer q ≥ 2, integer shift table and positive integer lag table satisfying the homogeneous identity for all positive inputs.",
+      "reviewer": "site-review-Fst_6iuX0GjDEjKCmoT5rw5pADM9lnNvftWcL6lxMn8",
+      "scope": "The target captures the printed homogeneous conjecture in the necessary direction. The paper treats other numerators and Conway terms in separate questions.",
+      "source_statement": "ArXiv:1204.6714v1, Section 3, Conjecture 3.2 on page 8, immediately after the proof of Theorem 3.1."
+    },
+    "dependencies": "Parameter conventions are on page 1 and formal satisfaction is defined on page 2. The target uses Mathlib integer division and finite sums.",
+    "domains": "The denominator is a natural at least two. Shifts, lags and arguments are integers. Lag values and the outer input are strictly positive.",
+    "nonvacuity": "For each q ≥ 2, Theorem 3.1 provides shifts i − 1 and lags j on the respective one-based index ranges.",
+    "preparer": "site-publication-ddf10585e578231bfba6491b26f222f80ad1ef28",
+    "reviewer": "site-review-Fst_6iuX0GjDEjKCmoT5rw5pADM9lnNvftWcL6lxMn8",
+    "source_sha256": "2bf7247d973356475c43d5942dec7b67bb6ae12977dd78efc5cdf337e127d72c",
+    "target_digest": "5964373a5d9a4be2d31553d04fa314c31d47696696a58aa03b7bfeb3e367fe65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abraham Isgur",
+      "Vitaly Kuznetsov",
+      "Stephen M. Tanny"
+    ],
+    "locator": "§3, Conjecture 3.2, p. 8, following the proof of Theorem 3.1.",
+    "path": "README.md",
+    "prior_credit": "Isgur, Kuznetsov and Tanny posed Conjecture 3.2 after constructing a family of examples in Theorem 3.1. TrureTuring proves both conjectured conditions in D5.S1.Recurrence.MetaFibonacci.IsgurCeilingRecurrence.conjecture_3_2 at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "ddf10585e578231bfba6491b26f222f80ad1ef28",
+    "sha256": "2bf7247d973356475c43d5942dec7b67bb6ae12977dd78efc5cdf337e127d72c"
+  },
+  "source_digest": "2bf7247d973356475c43d5942dec7b67bb6ae12977dd78efc5cdf337e127d72c",
+  "sources": {
+    "README.md": {
+      "sha256": "2bf7247d973356475c43d5942dec7b67bb6ae12977dd78efc5cdf337e127d72c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The ceiling of x divided by q, for q > 0. -/\ndef IsgurKuznetsovTanny.ceilDiv (q : ℕ) (x : ℤ) : ℤ :=\n  (x + (q : ℤ) - 1) / (q : ℤ)\n\n/-- Isgur–Kuznetsov–Tanny, Conjecture 3.2 of arXiv:1204.6714v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ), 2 ≤ q →\n    ∀ (s : Fin q → ℤ) (a : Fin q → Fin (q - 1) → ℤ),\n      (∀ i j, 0 < a i j) →\n      (∀ n : ℤ, 1 ≤ n →\n        IsgurKuznetsovTanny.ceilDiv q n =\n          ∑ i : Fin q, IsgurKuznetsovTanny.ceilDiv q\n            (n - s i - ∑ j : Fin (q - 1), IsgurKuznetsovTanny.ceilDiv q (n - a i j))) →\n      (∀ i j, ¬ (q : ℤ) ∣ a i j) ∧\n      (q : ℤ) * (∑ i : Fin q, s i) = ∑ i : Fin q, ∑ j : Fin (q - 1), a i j\n",
+    "state": "preparing",
+    "target_digest": "5964373a5d9a4be2d31553d04fa314c31d47696696a58aa03b7bfeb3e367fe65"
+  },
+  "target_id": "proposition"
+}
