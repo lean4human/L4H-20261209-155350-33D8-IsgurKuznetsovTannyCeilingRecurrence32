@@ -24,6 +24,30 @@
           "value": "在具有该天花板函数解的指定形状递推中，这个猜想限制每个滞后的余数，并由滞后数组确定移位总和。"
         }
       },
+      "review": {
+        "boundary_cases": "The case q = 2 has two branches with one lag each. The hypothesis includes input one and the ceiling handles zero or negative arguments.",
+        "correspondence": {
+          "conclusion": "Every lag is indivisible by q and q times the shift sum equals the double lag sum.",
+          "correspondence": "The source sums reindex to Fin q and Fin (q − 1). The integer division formula and the nested identity preserve the source substitution.",
+          "definitions": "Equation (1.1) on page 1 and formal satisfaction on page 2 determine the nested substitution of the integer ceiling.",
+          "hypotheses": "Take every integer q ≥ 2, integer shift table and positive integer lag table satisfying the homogeneous identity for all positive inputs.",
+          "reviewer": "site-review-Fst_6iuX0GjDEjKCmoT5rw5pADM9lnNvftWcL6lxMn8",
+          "scope": "The target captures the printed homogeneous conjecture in the necessary direction. The paper treats other numerators and Conway terms in separate questions.",
+          "source_statement": "ArXiv:1204.6714v1, Section 3, Conjecture 3.2 on page 8, immediately after the proof of Theorem 3.1."
+        },
+        "dependencies": "Parameter conventions are on page 1 and formal satisfaction is defined on page 2. The target uses Mathlib integer division and finite sums.",
+        "domains": "The denominator is a natural at least two. Shifts, lags and arguments are integers. Lag values and the outer input are strictly positive.",
+        "evidence": {
+          "audit_sha256": "11cba0511a43b3f37a5a0f1691730ceddf45935dfe91cb5558f32b78b7b67a53",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db9949dd331ce33edfaeefe90793df444bec9843ecb9314fa045e5c1bf280063"
+        },
+        "nonvacuity": "For each q ≥ 2, Theorem 3.1 provides shifts i − 1 and lags j on the respective one-based index ranges.",
+        "preparer": "site-publication-ddf10585e578231bfba6491b26f222f80ad1ef28",
+        "reviewer": "site-review-Fst_6iuX0GjDEjKCmoT5rw5pADM9lnNvftWcL6lxMn8",
+        "source_sha256": "2bf7247d973356475c43d5942dec7b67bb6ae12977dd78efc5cdf337e127d72c",
+        "target_digest": "5964373a5d9a4be2d31553d04fa314c31d47696696a58aa03b7bfeb3e367fe65"
+      },
       "source": {
         "authors": [
           "Abraham Isgur",
@@ -36,7 +60,7 @@
         "revision": "ddf10585e578231bfba6491b26f222f80ad1ef28",
         "sha256": "2bf7247d973356475c43d5942dec7b67bb6ae12977dd78efc5cdf337e127d72c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5964373a5d9a4be2d31553d04fa314c31d47696696a58aa03b7bfeb3e367fe65"
     }
   }
