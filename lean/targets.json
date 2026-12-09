@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155350-33D8-IsgurKuznetsovTannyCeilingRecurrence32",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that $q\\nmid a_{ij}$ for all $1\\le i\\le q$ and $1\\le j\\le q-1$, and that $q\\sum_{i=1}^{q}s_i=\\sum_{i=1}^{q}\\sum_{j=1}^{q-1}a_{ij}$.",
+          "title": "Isgur–Kuznetsov–Tanny Conjecture 3.2 on nested ceiling recursions",
+          "value": "For any recurrence of the prescribed shape with the ceiling solution, the conjecture restricts the residue of each lag and determines the sum of the shifts from the lag array."
+        },
+        "zh": {
+          "statement": "证明对所有 $1\\le i\\le q$ 和 $1\\le j\\le q-1$ 都有 $q\\nmid a_{ij}$，并且 $q\\sum_{i=1}^{q}s_i=\\sum_{i=1}^{q}\\sum_{j=1}^{q-1}a_{ij}$。",
+          "title": "Isgur–Kuznetsov–Tanny 猜想 3.2（嵌套递推的天花板函数解）",
+          "value": "在具有该天花板函数解的指定形状递推中，这个猜想限制每个滞后的余数，并由滞后数组确定移位总和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abraham Isgur",
+          "Vitaly Kuznetsov",
+          "Stephen M. Tanny"
+        ],
+        "locator": "§3, Conjecture 3.2, p. 8, following the proof of Theorem 3.1.",
+        "path": "README.md",
+        "prior_credit": "Isgur, Kuznetsov and Tanny posed Conjecture 3.2 after constructing a family of examples in Theorem 3.1. TrureTuring proves both conjectured conditions in D5.S1.Recurrence.MetaFibonacci.IsgurCeilingRecurrence.conjecture_3_2 at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "ddf10585e578231bfba6491b26f222f80ad1ef28",
+        "sha256": "2bf7247d973356475c43d5942dec7b67bb6ae12977dd78efc5cdf337e127d72c"
+      },
+      "state": "preparing",
+      "target_digest": "5964373a5d9a4be2d31553d04fa314c31d47696696a58aa03b7bfeb3e367fe65"
+    }
+  }
 }
