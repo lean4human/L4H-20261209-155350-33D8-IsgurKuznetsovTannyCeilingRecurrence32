@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The definition covers negative and zero inputs in a formal substitution. For q = 2 one has C(−1) = C(0) = 0.",
+      "clause": "denominator-and-ceiling",
+      "conclusion": "The same ceiling function is used at n, at each inner lagged input, and at each outer recursive argument.",
+      "definitions": "For positive q, Euclidean division of x + q − 1 by q gives the ceiling of x/q for each integer x.",
+      "dependencies": "This definition uses Lean integer division for a positive denominator and equals the pinned definition at lines 33–34.",
+      "hypotheses": "The paper requires positive branch orders in (1.1). With p_i = q − 1 this gives the denominator condition 2 ≤ q at Target.lean line 11.",
+      "nonvacuity": "Theorem 3.1 gives a formally satisfying parameter family for every q ≥ 2, including q = 2.",
+      "quantifiers": "Every integer denominator at least two is represented by a natural q with 2 ≤ q. The ceiling takes an arbitrary integer argument.",
+      "scope_and_credit": "The ceiling is the numerator-one case in Conjecture 3.2. Conjecture 3.3 asks a separate question about other numerators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last paper indices give finite indices with values zero and q − 1 respectively.",
+      "clause": "integer-shifts",
+      "conclusion": "Each shift occurs with a minus sign in its branch argument and contributes positively to the shift sum.",
+      "definitions": "Lean reindexes the source labels 1 through q by sending the source label i to the finite index i − 1.",
+      "dependencies": "The finite sum in the conclusion uses the same index set as the shift table in the hypothesis.",
+      "hypotheses": "The parameter conventions following (1.1) on page 1 allow arbitrary integer shifts, including negative and zero values.",
+      "nonvacuity": "The explicit family in Theorem 3.1 takes the shifts from zero through q − 1 and includes a zero shift.",
+      "quantifiers": "The shift table is universally quantified with one integer entry for each of the q outer terms.",
+      "scope_and_credit": "Isgur, Kuznetsov and Tanny conjecture necessity for arbitrary shift tables satisfying the specialized recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When q = 2 each of the two branches has one lag. Lag one is allowed and lag zero is excluded.",
+      "clause": "positive-lags",
+      "conclusion": "Both the nondivisibility assertion and the lag sum refer to every entry of this table.",
+      "definitions": "The first finite index selects a branch. The second enumerates all q − 1 lag positions in that branch.",
+      "dependencies": "The pinned theorem permits arbitrary integer lags, so it applies to the target’s positive integer table.",
+      "hypotheses": "The strict inequality 0 < a i j expresses a_ij > 0 from Section 1 at every lag position.",
+      "nonvacuity": "Theorem 3.1 uses a_ij = j in every branch, so each lag in its example family is strictly positive.",
+      "quantifiers": "The lag table is universally quantified with one entry for each outer branch and each lag position within it.",
+      "scope_and_credit": "The positive lag restriction belongs to the source. Signed lags are covered by the later TrureTuring formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 2 the outer sum has two terms and every inner sum has one term.",
+      "clause": "homogeneous-shape",
+      "conclusion": "Both arithmetic consequences apply to the parameters of this fixed homogeneous recurrence.",
+      "definitions": "Specializing the limits in equation (1.1) gives the cardinalities of Fin q and Fin (q − 1).",
+      "dependencies": "Theorem 2.2(ii) and the paragraph after Conjecture 3.2 explain normalization of the constant for numerator one.",
+      "hypotheses": "The printed parameter tuple has additive constant zero. The outer sum on the right therefore has no constant term.",
+      "nonvacuity": "Theorem 3.1 gives positive-lag examples with these branch counts and zero additive constant for every q ≥ 2.",
+      "quantifiers": "The outer sum has q terms and the inner sum in every branch has exactly q − 1 terms.",
+      "scope_and_credit": "The target captures the printed homogeneous conjecture. The subsequent paragraph discusses other equivalent representatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis includes n = 1. The ceiling is integer-valued even if a recursive argument is zero or negative.",
+      "clause": "formal-identity",
+      "conclusion": "The target places the recurrence identity in the hypothesis and conjoins the two necessary arithmetic conditions.",
+      "definitions": "Formal satisfaction on paper page 2 means substituting the ceiling at every occurrence of the recurrence function.",
+      "dependencies": "Theorem 2.1 gives the q² shift equivalence. The strict case of Theorem 2.4 applies since (q − 1)/q < 1.",
+      "hypotheses": "Paper page 1 sets the default domain n > 0. This quantifier binds the input while the recursive arguments are integers.",
+      "nonvacuity": "Theorem 3.1 supplies a parameter family satisfying the substitution identity for every permitted value of q.",
+      "quantifiers": "For each fixed parameter table the recurrence identity is assumed for every integer n ≥ 1.",
+      "scope_and_credit": "The source states the ceiling satisfaction problem. The pinned theorem takes a tail and the frozen hypothesis supplies threshold one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For q = 2 both lags must be odd. The conclusion excludes all positive multiples of q for every q ≥ 2.",
+      "clause": "nondivisibility",
+      "conclusion": "The first conclusion printed in Conjecture 3.2 excludes each lag entry that has remainder zero modulo q.",
+      "definitions": "The natural denominator is coerced to an integer and Lean negates the integer divisibility predicate.",
+      "dependencies": "The right projection of the pinned theorem contains the exact universal nondivisibility statement as its first component.",
+      "hypotheses": "The positive denominator, lag positivity, and formal recurrence identity are the hypotheses for this necessary condition.",
+      "nonvacuity": "Theorem 3.1 takes each lag between one and q − 1 inclusive, which satisfies the nondivisibility conclusion.",
+      "quantifiers": "For every branch and every lag position within it, the corresponding integer lag is indivisible by q.",
+      "scope_and_credit": "The paper asserts nondivisibility. The exact global multiplicities of nonzero residues are credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 2, twice the sum of the two shifts equals the sum of the two lags.",
+      "clause": "shift-balance",
+      "conclusion": "The factor q multiplies the entire shift sum and the right side is the exact rectangular double sum of Conjecture 3.2.",
+      "definitions": "The left side is an integer shift sum over Fin q multiplied by q. The right sums each lag entry once.",
+      "dependencies": "The final conjunct of the pinned theorem is the same integer equality with both sums indexed by the corresponding Fin types.",
+      "hypotheses": "The equality is required under the same formal recurrence hypothesis with additive constant zero.",
+      "nonvacuity": "In the Theorem 3.1 family, the shifts sum to q(q − 1)/2 and each of the q branches has that same lag sum.",
+      "quantifiers": "For each admissible choice of q and the tables, the equation is asserted over the whole shift and lag arrays.",
+      "scope_and_credit": "The paper’s second conclusion is the homogeneous shift balance. The archive also describes an extension to nonzero constant.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db9949dd331ce33edfaeefe90793df444bec9843ecb9314fa045e5c1bf280063",
+  "repository": "lean4human/L4H-20261209-155350-33D8-IsgurKuznetsovTannyCeilingRecurrence32",
+  "reviewer_operation": "site-review-Fst_6iuX0GjDEjKCmoT5rw5pADM9lnNvftWcL6lxMn8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven exact README excerpts cover the denominator, ceiling definition, shift and lag domains, homogeneous branch counts, positive-input identity, and both necessary conclusions. The frozen Target.lean fragments represent integer ceiling division and finite indexing with the same domains and preserve the direction and both conjuncts of Conjecture 3.2.",
+  "source_digest": "2bf7247d973356475c43d5942dec7b67bb6ae12977dd78efc5cdf337e127d72c",
+  "target_id": "proposition"
+}
